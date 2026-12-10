@@ -1,0 +1,157 @@
+:root {
+  --bg: #08090c;
+  --surface: rgba(16, 18, 24, 0.78);
+  --border: rgba(255, 255, 255, 0.14);
+  --text: #f5f7fb;
+  --muted: #a8b0c2;
+  --accent: #5b8cff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.top-progress-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 50;
+}
+
+.top-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #9b6bff);
+  transition: width 0.08s linear;
+}
+
+.scroll-track {
+  position: relative;
+  height: 380vh;
+}
+
+.sticky-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 18px;
+}
+
+.video-frame {
+  position: relative;
+  width: min(92vw, 980px);
+  aspect-ratio: 16 / 10;
+  max-height: 74vh;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #101218;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.72);
+}
+
+.video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hud-bar {
+  width: min(92vw, 980px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  flex-wrap: wrap;
+}
+
+.chapter-info h1 {
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  font-weight: 650;
+}
+
+.chapter-info p {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.percent-pill {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(91, 140, 255, 0.16);
+  color: #b7cdff;
+  border: 1px solid rgba(91, 140, 255, 0.35);
+}
+
+.after-section {
+  min-height: 75vh;
+  display: grid;
+  place-items: center;
+  padding: 64px 20px;
+  border-top: 1px solid var(--border);
+  background: radial-gradient(circle at top, rgba(91, 140, 255, 0.12), transparent 60%);
+}
+
+.after-card {
+  max-width: 640px;
+  text-align: center;
+}
+
+.after-card h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  margin-bottom: 12px;
+}
+
+.after-card p {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
