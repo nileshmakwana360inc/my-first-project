@@ -178,7 +178,7 @@ export default function FeatureSections() {
         <VideoModal
           src="/media/video3.mp4"
           poster="/media/video3-poster.jpg"
-          title="Aurelia Estates — inside the work"
+          title="Aurelia Estates — inside the home"
           onClose={closeVideo}
         />
       )}
