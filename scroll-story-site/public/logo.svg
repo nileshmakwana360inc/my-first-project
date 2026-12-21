@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Aurelia Estates logo">
+  <rect x="1" y="1" width="62" height="62" stroke="#d6b88b" stroke-opacity="0.5"/>
+  <path d="M14 45 32 17l18 28" stroke="#d6b88b" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M22.5 35h19" stroke="#d6b88b" stroke-width="1.6"/>
+  <path d="M11 50h42" stroke="#d6b88b" stroke-width="1.2" stroke-opacity="0.7"/>
+</svg>
