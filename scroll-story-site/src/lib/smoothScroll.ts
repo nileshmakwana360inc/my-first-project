@@ -49,6 +49,17 @@ export function destroySmoothScroll(): void {
   dispose?.()
 }
 
+/** Used by modal overlays so Lenis and native scrolling both stop. */
+export function lockScroll(): void {
+  lenis?.stop()
+  document.body.classList.add('is-video-modal-open')
+}
+
+export function unlockScroll(): void {
+  lenis?.start()
+  document.body.classList.remove('is-video-modal-open')
+}
+
 export function scrollToElement(target: ScrollTarget, options: ScrollOptions = {}): void {
   const { offset = 0, duration = 1.15 } = options
 

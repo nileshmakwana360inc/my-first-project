@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion } from '../lib/gsap'
 import { scrollToElement } from '../lib/smoothScroll'
+import VideoModal from './VideoModal'
 
 const contactEmail = 'hello@aurelia-estates.com'
 
@@ -37,6 +38,8 @@ const categories = [
 
 export default function FeatureSections() {
   const rootRef = useRef<HTMLDivElement>(null)
+  const [videoOpen, setVideoOpen] = useState(false)
+  const closeVideo = useCallback(() => setVideoOpen(false), [])
 
   useLayoutEffect(() => {
     const root = rootRef.current
@@ -119,14 +122,15 @@ export default function FeatureSections() {
                 </h2>
                 <p className="feature-credit">Elena Martin, Founder</p>
               </div>
-              <a
+              <button
                 className="chapter-play"
-                href="#project"
-                onClick={(event) => goTo(event, 'project')}
-                aria-label="Explore our work"
+                type="button"
+                onClick={() => setVideoOpen(true)}
+                aria-label="Play the Aurelia film"
               >
                 <span className="chapter-play-icon" aria-hidden="true" />
-              </a>
+                <span className="sr-only">Play video</span>
+              </button>
             </div>
           </div>
         </div>
@@ -169,6 +173,15 @@ export default function FeatureSections() {
           </div>
         </div>
       </section>
+
+      {videoOpen && (
+        <VideoModal
+          src="/media/video3.mp4"
+          poster="/media/video3-poster.jpg"
+          title="Aurelia Estates — inside the work"
+          onClose={closeVideo}
+        />
+      )}
     </div>
   )
 }
