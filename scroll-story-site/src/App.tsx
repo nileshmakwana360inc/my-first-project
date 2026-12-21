@@ -9,6 +9,7 @@ import { NewsletterSection } from './components/NewsletterSection'
 import { BlogSection } from './components/BlogSection'
 import AboutPage from './pages/AboutPage'
 import ProjectPage from './pages/ProjectPage'
+import ProjectDetailPage from './pages/ProjectDetailPage'
 import BlogPage from './pages/BlogPage'
 import ContactPage from './pages/ContactPage'
 import { chapters } from './data/chapters'
@@ -18,6 +19,7 @@ import { destroySmoothScroll, initSmoothScroll, scrollToElement } from './lib/sm
 
 export default function App() {
   const [path, setPath] = useState(getPath)
+  const projectSlug = path.startsWith('/project/') ? path.slice('/project/'.length) : null
 
   useEffect(() => {
     initSmoothScroll()
@@ -63,6 +65,8 @@ export default function App() {
           <AboutPage />
         ) : path === '/project' ? (
           <ProjectPage />
+        ) : projectSlug ? (
+          <ProjectDetailPage slug={projectSlug} />
         ) : path === '/blog' ? (
           <BlogPage />
         ) : path === '/contact' ? (

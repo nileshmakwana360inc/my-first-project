@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion } from '../lib/gsap'
+import { navigate } from '../lib/router'
+import { projects } from '../data/projects'
 import { ProjectApproachSection } from '../components/ProjectApproachSection'
 
 const contactEmail = 'hello@aurelia-estates.com'
@@ -7,50 +9,20 @@ const contactEmail = 'hello@aurelia-estates.com'
 const filters = ['All', 'Residential', 'Interiors'] as const
 type Filter = (typeof filters)[number]
 
-const projects = [
-  {
-    title: 'The Sunlit House',
-    place: 'South Tangerang',
-    year: '2026',
-    category: 'Residential',
-    image: '/media/new-home-1.jpg',
-  },
-  {
-    title: 'Quiet Courtyard Home',
-    place: 'Ahmedabad',
-    year: '2025',
-    category: 'Residential',
-    image: '/media/new-home-2.jpg',
-  },
-  {
-    title: 'The Linen Room',
-    place: 'Udaipur',
-    year: '2025',
-    category: 'Interiors',
-    image: '/media/new-home-3.jpg',
-  },
-  {
-    title: 'Windflower House',
-    place: 'South Tangerang',
-    year: '2024',
-    category: 'Residential',
-    image: '/media/work-banner.jpg',
-  },
-  {
-    title: 'A Study in Warm Stone',
-    place: 'Mumbai',
-    year: '2024',
-    category: 'Interiors',
-    image: '/media/about-space.jpg',
-  },
-  {
-    title: 'The Long Veranda',
-    place: 'Bengaluru',
-    year: '2023',
-    category: 'Residential',
-    image: '/media/home-tour-poster.jpg',
-  },
-]
+function goToProject(event: React.MouseEvent<HTMLAnchorElement>, slug: string) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return
+  }
+  event.preventDefault()
+  navigate(`/project/${slug}`)
+}
 
 export default function ProjectPage() {
   const root = useRef<HTMLDivElement>(null)
@@ -157,16 +129,28 @@ export default function ProjectPage() {
 
           <div className="project-grid" ref={gridRef}>
             {visible.map((project) => (
-              <article className="project-card" key={project.title}>
-                <div className="project-card-media">
+              <article className="project-card" key={project.slug}>
+                <a
+                  className="project-card-media"
+                  href={`/project/${project.slug}`}
+                  onClick={(event) => goToProject(event, project.slug)}
+                  aria-label={`View ${project.title}`}
+                >
                   <img src={project.image} alt={project.title} loading="lazy" />
-                </div>
+                </a>
                 <div className="project-card-body">
                   <div className="project-card-meta">
                     <span>{project.category}</span>
                     <span>{project.year}</span>
                   </div>
-                  <h3>{project.title}</h3>
+                  <h3>
+                    <a
+                      href={`/project/${project.slug}`}
+                      onClick={(event) => goToProject(event, project.slug)}
+                    >
+                      {project.title}
+                    </a>
+                  </h3>
                   <p>{project.place}</p>
                 </div>
               </article>
